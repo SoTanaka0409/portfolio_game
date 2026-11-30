@@ -91,7 +91,10 @@
   /* 1画面目・作品カード */
   header { padding: 52px 0 32px; }
   header h1 { font-size: 2.6rem; letter-spacing: .06em; line-height: 1.25; margin: 0 0 16px; }
-  header .lead { font-size: 1.2rem; line-height: 1.9; max-width: 34em; margin: 0 0 8px; }
+  header .lead { font-size: 1.2rem; line-height: 1.9; max-width: 34em; margin: 0 0 8px; line-break: strict; }
+  header .lead .ph { display: inline-block; }
+  header .lead .l1 { display: block; font-size: 1.55rem; font-weight: bold; line-height: 1.6; margin: 0 0 12px; }
+  header .lead .l2 { display: block; line-height: 1.8; }
   header .meta { margin: 0 0 20px; }
   .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; padding: 0; list-style: none; }
   .facts li { font-size: .85rem; padding: 3px 12px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); }
@@ -123,6 +126,8 @@
     .cards { grid-template-columns: 1fr; }
     header { padding: 36px 0 24px; }
     header .lead { font-size: 1.05rem; }
+    header .lead .l1 { font-size: 1.28rem; line-height: 1.6; margin: 0 0 10px; }
+    header .lead .l2 { font-size: 1rem; }
     .hero-btns .btn { width: 100%; text-align: center; }
     dl { grid-template-columns: 1fr; gap: 2px; }
     dt { margin-top: 8px; }
@@ -150,7 +155,7 @@
 <header>
   <p class="role">志望：ゲームプログラマー</p>
   <h1>田中 壮</h1>
-  <p class="lead">作る前に、チームで使うことを見越して土台を考え、困ったら原因を調べて直す。<br>ゲーム制作で身につけた姿勢を、チームで作るゲーム開発に活かしたいと考えています。</p>
+  <p class="lead"><span class="l1"><span class="ph">作る前に、</span><span class="ph">チームで使うことを見越して</span><span class="ph">土台を考え、</span><span class="ph">困ったら</span><span class="ph">原因を調べて直す。</span></span><span class="l2"><span class="ph">ゲーム制作で身につけた姿勢を、</span><span class="ph">チームで作るゲーム開発に</span><span class="ph">活かしたいと考えています。</span></span></p>
   <p class="meta">東京情報クリエイター工学院専門学校</p>
   <ul class="facts">
     <li>作品 3本</li>
