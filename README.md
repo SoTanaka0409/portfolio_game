@@ -2,7 +2,7 @@
 
 志望：ゲームプログラマー。C++（DxLib・Effekseer）で作ったゲーム3本を載せています。
 
-**▶ サイトを見る：https://sotanaka0409.github.io/portforio_game/**
+**▶ サイトを見る：https://sotanaka0409.github.io/portfolio_game/**
 
 スマホで見るときは、こちらの QR コードを読み取ってください。
 
