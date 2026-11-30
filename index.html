@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>田中 壮 ポートフォリオ</title>
+<meta name="description" content="田中 壮の就職活動用ポートフォリオ。ゲーム制作（C++ / DxLib）の作品3本と、AIの使い方を紹介しています。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="田中 壮 ポートフォリオ">
+<meta property="og:description" content="ゲーム制作（C++ / DxLib）の作品3本と、AIの使い方を紹介しています。">
+<meta property="og:url" content="https://sotanaka0409.github.io/portforio_game/">
+<meta property="og:image" content="https://sotanaka0409.github.io/portforio_game/img/sky.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #fff; --text: #222; --muted: #666; --line: #dcdfe4;
+    --accent: #2a5d9f; --accent-soft: #e8f0fa; --ai: #8a8f98; --ai-soft: #f0f1f3;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.8;
+    font-family: "Yu Gothic", "Hiragino Sans", "Meiryo", sans-serif; }
+  a { color: var(--accent); }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 16px; }
+
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--line); }
+  nav ul { list-style: none; margin: 0 auto; padding: 0 16px; max-width: 920px; display: flex; gap: 20px; overflow-x: auto; }
+  nav a { display: block; padding: 14px 0; color: var(--text); text-decoration: none; font-size: .9rem; white-space: nowrap; }
+  nav a:hover { color: var(--accent); }
+
+  header { padding: 40px 0 24px; }
+  header .role { color: var(--accent); font-weight: bold; font-size: .95rem; margin: 0 0 4px; }
+  header h1 { margin: 0 0 8px; font-size: 2rem; letter-spacing: .04em; }
+  header .lead { margin: 0; font-size: 1.05rem; }
+  header .meta { margin: 8px 0 0; color: var(--muted); font-size: .9rem; }
+
+  section { padding: 28px 0; }
+  h2 { font-size: 1.35rem; margin: 0 0 14px; padding-left: 10px; border-left: 5px solid var(--accent); }
+  h3 { font-size: 1.05rem; margin: 20px 0 6px; }
+  p { margin: 0 0 10px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+
+  table { border-collapse: collapse; width: 100%; background: var(--card); font-size: .92rem; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f1f3f6; white-space: nowrap; }
+  .table-scroll { overflow-x: auto; }
+  td a { font-weight: bold; }
+
+  .video { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 8px; overflow: hidden; margin-bottom: 14px; }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video.small { max-width: 640px; }
+
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; }
+  .btn { display: inline-block; padding: 10px 16px; border: 1px solid var(--line); border-radius: 8px; background: #fff;
+    color: var(--text); text-decoration: none; font-size: .92rem; font-weight: bold; }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.main { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.main:hover { opacity: .9; color: #fff; }
+
+  .work { margin-bottom: 28px; }
+  .work header { padding: 0 0 8px; }
+  .work h3.name { font-size: 1.3rem; margin: 0; }
+  .badges { margin: 6px 0 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .badge { font-size: .8rem; padding: 2px 10px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); }
+  .badge.ai { background: var(--ai-soft); color: #555; }
+  .thumb { width: 100%; border-radius: 8px; border: 1px solid var(--line); display: block; margin-bottom: 14px; }
+  dl { margin: 0; display: grid; grid-template-columns: 7.5em 1fr; gap: 8px 12px; font-size: .95rem; }
+  dt { font-weight: bold; color: var(--muted); }
+  dd { margin: 0; }
+  .story { background: var(--accent-soft); border-radius: 8px; padding: 12px 14px; margin-top: 12px; font-size: .95rem; }
+  .story b { display: block; margin-bottom: 2px; }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .split .card h3 { margin-top: 0; }
+  ul { margin: 0; padding-left: 1.2em; }
+  .note { color: var(--muted); font-size: .88rem; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: .92em; background: rgba(0,0,0,.06); padding: 1px 5px; border-radius: 4px; }
+
+  /* 使ってきたツール */
+  .group { margin-top:18px; }
+    .group h3 { font-size:.95rem; margin:0 0 8px; color:var(--muted); letter-spacing:.06em; }
+    .tools { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:12px; }
+    .tool { display:flex; gap:12px; align-items:center; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+    .ico { flex:none; width:44px; height:44px; border-radius:11px; display:grid; place-items:center; color:#fff; font-weight:800; font-size:.95rem; letter-spacing:.02em; font-family:"Segoe UI","Yu Gothic",sans-serif; }
+    .tool b { display:block; font-size:1rem; line-height:1.3; }
+    .tool span.use { display:block; font-size:.82rem; color:var(--muted); line-height:1.5; margin-top:2px; }
+    .c1{background:#5b4fc4}.c2{background:#2f3a4a}.c3{background:#2a7f8e}.c4{background:#3a3fa8}
+    .c5{background:#2f6fb5}.c6{background:#c0612e}.c7{background:#2e7d4f}.c8{background:#8a4fa0}.c9{background:#b0453c}.c10{background:#58606b}
+  @media (max-width: 680px) { .tools { grid-template-columns: 1fr; } }
+
+  /* 1画面目・作品カード */
+  header { padding: 52px 0 32px; }
+  header h1 { font-size: 2.6rem; letter-spacing: .06em; line-height: 1.25; margin: 0 0 16px; }
+  header .lead { font-size: 1.2rem; line-height: 1.9; max-width: 34em; margin: 0 0 8px; }
+  header .meta { margin: 0 0 20px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; padding: 0; list-style: none; }
+  .facts li { font-size: .85rem; padding: 3px 12px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-btns .btn { padding: 13px 26px; font-size: 1rem; border-radius: 10px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .wcard { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; text-decoration: none; color: inherit; }
+  .wcard:hover { border-color: var(--accent); }
+  .wcard .shot { aspect-ratio: 16 / 9; background: #111; overflow: hidden; }
+  .wcard .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .wcard .cbody { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .wcard h3 { margin: 0; font-size: 1.12rem; line-height: 1.4; }
+  .wcard .genre { color: var(--muted); font-size: .85rem; margin: -4px 0 0; }
+  .wcard p.desc { margin: 0; font-size: .9rem; line-height: 1.7; }
+  .wcard p.sub { margin: 0; font-size: .82rem; line-height: 1.6; color: var(--muted); }
+  .wcard .more { margin-top: auto; padding-top: 4px; font-weight: bold; font-size: .9rem; color: var(--accent); }
+
+  footer { padding: 28px 0 40px; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); margin-top: 20px; }
+
+  @media (max-width: 680px) {
+    table.overview, table.overview tbody { display: block; }
+    table.overview tr:first-child { display: none; }
+    table.overview tr { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 12px; padding: 10px 12px; }
+    table.overview td { display: block; border: 0; padding: 4px 0; }
+    table.overview td::before { content: attr(data-label); display: block; font-size: .78rem; color: var(--muted); }
+    .table-scroll { overflow: visible; }
+    header h1 { font-size: 1.6rem; }
+    .split { grid-template-columns: 1fr; }
+    .cards { grid-template-columns: 1fr; }
+    header { padding: 36px 0 24px; }
+    header .lead { font-size: 1.05rem; }
+    .hero-btns .btn { width: 100%; text-align: center; }
+    dl { grid-template-columns: 1fr; gap: 2px; }
+    dt { margin-top: 8px; }
+    .btn { width: 100%; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <ul>
+    <li><a href="#top">トップ</a></li>
+    <li><a href="#overview">作品一覧</a></li>
+    <li><a href="#about">自己紹介</a></li>
+    <li><a href="#skybound">Skybound Slayer</a></li>
+    <li><a href="#cow">牛キャッチャー</a></li>
+    <li><a href="#spell">Spell Burst</a></li>
+    <li><a href="#tools">使ってきたツール</a></li>
+    <li><a href="#skills">技術とAIの使い方</a></li>
+  </ul>
+</nav>
+
+<div class="wrap" id="top">
+
+<header>
+  <p class="role">志望：ゲームプログラマー</p>
+  <h1>田中 壮</h1>
+  <p class="lead">作る前に、チームで使うことを見越して土台を考え、困ったら原因を調べて直す。<br>ゲーム制作で身につけた姿勢を、チームで作るゲーム開発に活かしたいと考えています。</p>
+  <p class="meta">東京情報クリエイター工学院専門学校</p>
+  <ul class="facts">
+    <li>作品 3本</li>
+    <li>C++ / DxLib / Effekseer</li>
+    <li>チーム制作（5人）ではリーダー</li>
+  </ul>
+  <div class="hero-btns">
+    <a class="btn main" href="#overview">作品を見る</a>
+    <a class="btn" href="docs/self-introduction.pdf">自己紹介シート（PDF）</a>
+  </div>
+</header>
+
+<section id="overview">
+  <h2>作品一覧（3作品）</h2>
+  <div class="cards">
+    <a class="wcard" href="#skybound">
+      <div class="shot"><img src="img/sky.jpg" alt="Skybound Slayer のボス戦の画面" loading="lazy"></div>
+      <div class="cbody">
+        <h3>Skybound Slayer</h3>
+        <p class="genre">3DアクションRPG</p>
+        <div class="badges"><span class="badge">個人制作</span><span class="badge">1〜2か月</span></div>
+        <p class="desc">敵を倒して資金を集め、キャラクターを強化して、ボスに挑む。</p>
+        <p class="sub">役割：企画・設計・実装すべて ／ C++ / DxLib / Effekseer<br>見てほしい点：状態管理の作り直し、メモリリークの調査と対策</p>
+        <span class="more">詳しく見る →</span>
+      </div>
+    </a>
+    <a class="wcard" href="#cow">
+      <div class="shot"><img src="img/cow.jpg" alt="牛キャッチャーのプレイ画面" loading="lazy"></div>
+      <div class="cbody">
+        <h3>も〜たまらん 爽快牛キャッチャー</h3>
+        <p class="genre">3Dアクション</p>
+        <div class="badges"><span class="badge">チーム制作（5人）</span><span class="badge">2か月</span><span class="badge">リーダー</span></div>
+        <p class="desc">UFOで牛をビームで捕まえて、ハイスコアを目指す。</p>
+        <p class="sub">役割：チームリーダー、メインプログラマー ／ C++17 / DxLib / Effekseer<br>見てほしい点：時間不足のなかで、タスクを絞り、チームをまとめた経験</p>
+        <span class="more">詳しく見る →</span>
+      </div>
+    </a>
+    <a class="wcard" href="#spell">
+      <div class="shot"><img src="img/spell.jpg" alt="Spell Burst のボス戦の画面" loading="lazy"></div>
+      <div class="cbody">
+        <h3>Spell Burst</h3>
+        <p class="genre">弾幕アクション</p>
+        <div class="badges"><span class="badge">個人制作</span><span class="badge">1か月</span><span class="badge ai">AI活用を学ぶための作品</span></div>
+        <p class="desc">低速移動で弾の隙間をすり抜ける。仕様の設計は自分、ボスの動きなどはAIが作成。</p>
+        <p class="sub">役割：仕様設計（ボスなどはAIが作成） ／ C++ / DxLib<br>見てほしい点：AIの使い方を学ぶために作った作品。AIに任せる範囲を決めて使った点</p>
+        <span class="more">詳しく見る →</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section id="about">
+  <h2>自己紹介</h2>
+  <div class="card">
+    <div class="video small">
+      <iframe src="https://www.youtube.com/embed/O4yonUQ8HSQ" title="自己紹介動画" allowfullscreen loading="lazy"></iframe>
+    </div>
+    <p class="note" style="margin:-4px 0 12px"><a href="https://youtu.be/O4yonUQ8HSQ" target="_blank" rel="noopener">動画が表示されないときは、YouTubeで開く</a></p>
+    <p>ゲーム制作を通してプログラミングを学び、チームで作るゲーム開発に関わりたいと考えています。いまは、ゲーム制作用のプロンプトと、自分専用の就職サポートツールを、AIを使って作っています。</p>
+    <div class="btns"><a class="btn main" href="docs/self-introduction.pdf">自己紹介シート（PDF・1ページ）</a></div>
+  </div>
+</section>
+
+<section id="works">
+  <h2>作品</h2>
+
+  <!-- Skybound -->
+  <article class="card work" id="skybound">
+    <header><h3 class="name">Skybound Slayer</h3></header>
+    <div class="badges"><span class="badge">個人制作</span><span class="badge">1〜2か月</span><span class="badge">C++ / DxLib / Effekseer</span></div>
+    <div class="video"><iframe src="https://www.youtube.com/embed/drcom4Y--8A" title="Skybound Slayer プレイ動画" allowfullscreen loading="lazy"></iframe></div>
+    <p class="note" style="margin:-4px 0 12px"><a href="https://youtu.be/drcom4Y--8A" target="_blank" rel="noopener">動画が表示されないときは、YouTubeで開く</a></p>
+    <dl>
+      <dt>どんなゲーム</dt><dd>敵を倒して資金を集め、キャラクターを強化して、ボスに挑む3DアクションRPG。</dd>
+      <dt>作った理由</dt><dd>就職活動用に、自分の基礎力を見せられる作品を作りたかったため。</dd>
+      <dt>担当</dt><dd>企画、設計、実装（モデル・シーン・オブジェクトの設計、当たり判定、状態の管理、メモリ管理）。修正点は先生とAIに相談。</dd>
+    </dl>
+    <div class="story"><b>苦労①：動きの管理が複雑に</b>
+      if-elseだけで作ると条件が絡み合いました。動きは状態ごとに分け、物の種類はタグで分ける形に作り直すと、足しても壊れにくくなり、コードも減りました。</div>
+    <div class="story"><b>苦労②：処理落ちとフリーズ</b>
+      敵が増えると重くなり、フリーズしました。メモリリークのエラーを見て、<code>new</code> と <code>delete</code> をしている場所を見直しました。ゲーム中の物は共通の土台（Object3D）から作り、Manager に登録して、最後の破棄も Manager がまとめて行う形にしました。この整理で、フリーズは起きなくなりました。エフェクトは、最初に決まった数を作って使い回し、数の上限を決めて、重くなりすぎないようにしました（この仕組みはAIが作成）。</div>
+    <div class="btns">
+      <a class="btn main" href="docs/skybound-slayer.pdf">作品紹介シート（PDF）</a>
+      <a class="btn" href="https://github.com/SoTanaka0409/SkyboundSlayer" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="docs/skybound-controls.png">操作方法</a>
+      <a class="btn" href="https://drive.google.com/file/d/17Y43Av8PbPoZdVAjNjBI1cKXqjck1DFw/view?usp=drive_link" target="_blank" rel="noopener">実行ファイル（ダウンロード）</a>
+    </div>
+  </article>
+
+  <!-- Cow -->
+  <article class="card work" id="cow">
+    <header><h3 class="name">も〜たまらん 爽快牛キャッチャー</h3></header>
+    <div class="badges"><span class="badge">チーム制作（5人）</span><span class="badge">2か月</span><span class="badge">リーダー</span><span class="badge">C++17 / DxLib / Effekseer</span></div>
+    <div class="video"><iframe src="https://www.youtube.com/embed/uxer9cb2ACU" title="も〜たまらん 爽快牛キャッチャー プレイ動画" allowfullscreen loading="lazy"></iframe></div>
+    <p class="note" style="margin:-4px 0 12px"><a href="https://youtu.be/uxer9cb2ACU" target="_blank" rel="noopener">動画が表示されないときは、YouTubeで開く</a></p>
+    <dl>
+      <dt>どんなゲーム</dt><dd>UFOで牛をビームで捕まえて、ハイスコアを目指す3Dアクション。学校の課題として、同じ学校の4人と制作。</dd>
+      <dt>担当</dt><dd>チームリーダー、メインプログラマー。共通基盤（シーン管理・オブジェクト管理）、当たり判定の基盤、牛のAI（状態ごとにクラスを分けた作り）、ステージ配置のCSV化（プログラムが読めないメンバーも配置を調整できるように。読み込みのコードはAIが作成）。友人が当たり判定の調整と牛のAIの一部を担当。</dd>
+    </dl>
+    <div class="story"><b>苦労：時間が足りなくなった</b>
+      見積もりが甘く、仕様変更も多い状況でした。タスクを絞り、意見は期限を確認して納得してもらい、Excelで毎日の作業をまとめて、納期内に提出しました。</div>
+    <div class="btns">
+      <a class="btn main" href="docs/cow-catcher.pdf">作品紹介シート（PDF）</a>
+      <a class="btn" href="https://github.com/SoTanaka0409/cow" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="docs/cow-catcher-controls.pdf">操作方法</a>
+      <a class="btn" href="https://drive.google.com/file/d/1ymFtqR62LCPpluy0VZzRwzJycI8D7Wvm/view?usp=drive_link" target="_blank" rel="noopener">実行ファイル（ダウンロード）</a>
+    </div>
+  </article>
+
+  <!-- Spell Burst -->
+  <article class="card work" id="spell">
+    <header><h3 class="name">Spell Burst</h3></header>
+    <div class="badges"><span class="badge">個人制作</span><span class="badge">1か月</span><span class="badge">C++ / DxLib</span><span class="badge ai">AI活用を学ぶための作品</span></div>
+    <div class="video"><iframe src="https://www.youtube.com/embed/CJIUZUEZCmA" title="Spell Burst プレイ動画" allowfullscreen loading="lazy"></iframe></div>
+    <p class="note" style="margin:-4px 0 12px"><a href="https://youtu.be/CJIUZUEZCmA" target="_blank" rel="noopener">動画が表示されないときは、YouTubeで開く</a></p>
+    <dl>
+      <dt>どんなゲーム</dt><dd>低速移動で弾の隙間をすり抜ける、弾幕アクション。機体は3タイプ、難易度は3段階。</dd>
+      <dt>作った理由</dt><dd>AIの上手な使い方を学ぶため。Skybound Slayer のあとに制作。</dd>
+      <dt>自分で作成</dt><dd>ゲームの仕様（機体、必殺技、難易度、オート連射、低速移動、流れ）。</dd>
+      <dt>AIが作成</dt><dd>ボスの行動管理（Stateパターンで作るよう、私がAIに頼みました）、弾の軌道計算、バリア、色相の処理、弾の継承・Factory・スマートポインタの構造、当たり判定のマス目による絞り込み（AIの案）、イラスト、音楽、コードのコメント。AIが書いたコードは、私が読んで確認して使っています。</dd>
+    </dl>
+    <div class="story"><b>AIの使い方</b>
+      「動いている部分には触らない」というルールを決め、コードの添削や、自分で作ったことのない処理を任せました。</div>
+    <div class="btns">
+      <a class="btn main" href="docs/spell-burst.pdf">作品紹介シート（PDF）</a>
+      <a class="btn" href="https://github.com/SoTanaka0409/Spell-Burst" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="docs/spell-burst-controls.pdf">操作方法</a>
+      <a class="btn" href="https://drive.google.com/file/d/1AbreP61USAN1KIvSjyBcxZlFLl9wuJTz/view?usp=drive_link" target="_blank" rel="noopener">実行ファイル（ダウンロード）</a>
+    </div>
+  </article>
+</section>
+
+<section id="tools">
+  <h2>使ってきたツール</h2>
+  <p class="note">作品づくりや資料づくりで、実際に使ってきたものです。ロゴは使わず、自作のマークで表しています。</p>
+
+  <div class="group"><h3>開発</h3>
+  <div class="tools">
+    <div class="tool"><div class="ico c1">VS</div><div><b>Visual Studio</b><span class="use">C++開発のメイン環境。ビルド設定とデバッグ</span></div></div>
+    <div class="tool"><div class="ico c2">DX</div><div><b>DxLib</b><span class="use">C++のゲーム制作ライブラリ（3作品で使用）</span></div></div>
+    <div class="tool"><div class="ico c3">Ef</div><div><b>Effekseer</b><span class="use">3Dエフェクトの組み込み（Skybound・牛キャッチャー）</span></div></div>
+    <div class="tool"><div class="ico c4">Git</div><div><b>Git / GitHub</b><span class="use">バージョン管理。mainと作業用ブランチを分けて運用</span></div></div>
+    <div class="tool"><div class="ico c5">Un</div><div><b>Unity</b><span class="use">2Dのタップゲームを制作（C#）</span></div></div>
+  </div></div>
+
+  <div class="group"><h3>映像・画像・資料</h3>
+  <div class="tools">
+    <div class="tool"><div class="ico c6">Pr</div><div><b>Premiere Pro</b><span class="use">作品動画・自己紹介動画のカット編集、テロップ</span></div></div>
+    <div class="tool"><div class="ico c5">Ps</div><div><b>Photoshop</b><span class="use">画像素材の簡単な切り抜き、色や明るさの調整</span></div></div>
+    <div class="tool"><div class="ico c7">Of</div><div><b>Word / Excel / PowerPoint</b><span class="use">資料づくり、表計算（牛キャッチャーの日々の作業管理）</span></div></div>
+  </div></div>
+
+  <div class="group"><h3>AI</h3>
+  <div class="tools">
+    <div class="tool"><div class="ico c8">Cl</div><div><b>Claude / Claude Code</b><span class="use">改善点の相談、コードの添削、資料づくり</span></div></div>
+    <div class="tool"><div class="ico c9">AG</div><div><b>Antigravity</b><span class="use">AI開発ツール。過去作の改良</span></div></div>
+    <div class="tool"><div class="ico c10">Ge</div><div><b>Gemini</b><span class="use">開発の効率化、コード生成の補助</span></div></div>
+    <div class="tool"><div class="ico c10">Ch</div><div><b>ChatGPT</b><span class="use">開発の効率化、コード生成の補助</span></div></div>
+  </div></div>
+
+  <p class="note" style="margin-top:14px">マークはデザインで、各ツールの公式ロゴではありません。製品名は、各社の商標です。</p>
+</section>
+
+<section id="skills">
+  <h2>技術とAIの使い方</h2>
+  <div class="split">
+    <div class="card">
+      <h3>自分で書いたもの</h3>
+      <ul>
+        <li>C / C++（DxLib、Effekseerを使った3Dゲーム制作）</li>
+        <li>C#（授業での制作と、2Dゲーム）</li>
+        <li>CSVへのデータの追加</li>
+        <li>Git / GitHub（mainと作業用ブランチを分けて管理）</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>AIを使って作ったもの</h3>
+      <ul>
+        <li>Python、Web技術（PHP・SQL・JavaScript・HTML/CSS）</li>
+        <li>各作品の画像・音楽</li>
+        <li>Spell Burst のボスの動き、弾の軌道、バリア、弾の継承・Factory・スマートポインタの構造、当たり判定のマス目の絞り込み（AIの案）</li>
+        <li>牛キャッチャーのServiceLocator（共通の物を1つの関数で取り出す仕組み）の案、ステージ配置CSVの読み込みのコード</li>
+        <li>CSVとタスク管理表の基本の形（そのあと、必要な情報を自分で追加）</li>
+        <li>ゲーム制作用プロンプト、自分専用の就職サポートツール</li>
+        <li>ゲームのコードの添削（改善点の指摘）</li>
+        <li>ソースコードのコメント（Doxygen形式）</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note" style="margin-top:12px">AIは、改善点を出してもらう、自分では作ったことのない処理を作ってもらう、という使い方をしています。AIが作った部分は、AIが書いて、私が読んで確認して使う、という線引きにしています。</p>
+  <p class="note">エラーが繰り返し出るときや、初めてやることは、書き方を自分で学んだり、先生と一緒に探したりしています。先生に相談して、仕様ごとにコードをまとめて、読みやすくすることの大切さを知りました。</p>
+</section>
+
+<footer>
+  <p>© 田中 壮　／　<a href="https://github.com/SoTanaka0409" target="_blank" rel="noopener">GitHub</a></p>
+</footer>
+
+</div>
+</body>
+</html>
